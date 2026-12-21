@@ -6,9 +6,9 @@ Servidor **Model Context Protocol (MCP)** determinista sobre `stdio` para audita
 
 ---
 
-## Instalación rápida (`npx`, sin clonar ni compilar)
+## Instalación por IDE / Cliente (`npx`, sin clonar ni compilar)
 
-Pega este bloque en la configuración MCP de **Claude Desktop**, **Cursor**, **Windsurf**, **VS Code** o **Antigravity**:
+### Antigravity (`~/.gemini/antigravity/mcp_config.json`) · Cursor (`.cursor/mcp.json`) · Windsurf (`~/.codeium/windsurf/mcp_config.json`) · Claude Desktop (`claude_desktop_config.json`)
 
 ```json
 {
@@ -19,6 +19,83 @@ Pega este bloque en la configuración MCP de **Claude Desktop**, **Cursor**, **W
     }
   }
 }
+```
+
+### VS Code / GitHub Copilot (`.vscode/mcp.json`)
+> VS Code usa la clave raíz `"servers"` y `"type": "stdio"`.
+
+```json
+{
+  "servers": {
+    "ai-discovery": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "github:fenixninja/ai-discovery-mcp"]
+    }
+  }
+}
+```
+
+### Claude Code (CLI)
+
+```bash
+claude mcp add ai-discovery -- npx -y github:fenixninja/ai-discovery-mcp
+```
+
+### Codex CLI (`~/.codex/config.toml`)
+
+```bash
+codex mcp add ai-discovery -- npx -y github:fenixninja/ai-discovery-mcp
+```
+
+```toml
+[mcp_servers.ai-discovery]
+command = "npx"
+args = ["-y", "github:fenixninja/ai-discovery-mcp"]
+```
+
+### Ecosistema completo `fenix.ninja` (los 3 MCPs en un solo bloque)
+
+```json
+{
+  "mcpServers": {
+    "ai-discovery": {
+      "command": "npx",
+      "args": ["-y", "github:fenixninja/ai-discovery-mcp"]
+    },
+    "corporate-ai": {
+      "command": "npx",
+      "args": ["-y", "github:fenixninja/corporate-ai-mcp"]
+    },
+    "eu-ai-act": {
+      "command": "npx",
+      "args": ["-y", "github:fenixninja/eu-ai-act-mcp"]
+    }
+  }
+}
+```
+
+---
+
+## Prompts listos para pegar en el chat de tu IA
+
+### 1. Instalar el MCP + lanzar el Onboarding guiado (sin editar JSON a mano)
+
+```text
+Instala y configura el servidor MCP "ai-discovery" usando el comando `npx -y github:fenixninja/ai-discovery-mcp` en mi IDE / entorno actual.
+Cuando esté conectado, ejecuta el prompt `onboarding-ai-discovery` y hazme las preguntas guiadas paso a paso para:
+1) Definir mi política de rastreo (open_geo, dual_split o defensive).
+2) Auditar mi dominio y/o repositorio local.
+3) Generar mi Pack SEO + GEO (robots.txt, sitemap.xml, llms.txt, llms-full.txt, .well-known/agent.json y JSON-LD).
+```
+
+### 2. Auditoría directa de tu dominio + repositorio (dev / consultor)
+
+```text
+Usa el servidor MCP `ai-discovery`:
+1. Ejecuta `audit_live_domain` sobre https://MI-DOMINIO.com y comprueba si Cloudflare Managed robots.txt (Bot Preference Sync) o el WAF bloquean a GPTBot, ClaudeBot, ChatGPT-User o Claude-User.
+2. Ejecuta `scan_local_repo` sobre este repositorio (0 bytes out) y `check_robots_matrix` sobre mi robots.txt.
+3. Dame mi puntuación 0–100, prioriza los fallos críticos y genera los archivos que falten con `generate_discovery_pack`.
 ```
 
 ## 4 Tools Deterministas
