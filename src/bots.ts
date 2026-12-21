@@ -1,0 +1,156 @@
+export type BotCategory = 'training' | 'search' | 'fetch';
+export type BotPolicyDirective = 'Allow' | 'Disallow';
+
+export interface AiBotSpec {
+  userAgent: string;
+  operator: string;
+  category: BotCategory;
+  categoryLabel: string;
+  executesJs: boolean;
+  recommendedOpenGeo: BotPolicyDirective;
+  recommendedDual: BotPolicyDirective;
+  notes: string;
+}
+
+export const AI_BOTS_MATRIX: readonly AiBotSpec[] = [
+  {
+    userAgent: 'GPTBot',
+    operator: 'OpenAI',
+    category: 'training',
+    categoryLabel: 'Training / Corpus',
+    executesJs: false,
+    recommendedOpenGeo: 'Allow',
+    recommendedDual: 'Disallow',
+    notes: 'Rastreador principal de OpenAI para entrenar modelos fundacionales. Respeta robots.txt.',
+  },
+  {
+    userAgent: 'OAI-SearchBot',
+    operator: 'OpenAI',
+    category: 'search',
+    categoryLabel: 'Search / RAG',
+    executesJs: false,
+    recommendedOpenGeo: 'Allow',
+    recommendedDual: 'Allow',
+    notes: 'Indexa páginas para SearchGPT / ChatGPT Search y citaciones con enlace directo.',
+  },
+  {
+    userAgent: 'ChatGPT-User',
+    operator: 'OpenAI',
+    category: 'fetch',
+    categoryLabel: 'Fetch bajo demanda',
+    executesJs: false,
+    recommendedOpenGeo: 'Allow',
+    recommendedDual: 'Allow',
+    notes: 'Se dispara en tiempo real cuando un usuario pide a ChatGPT consultar una URL. Suele chocar con Cloudflare 403.',
+  },
+  {
+    userAgent: 'ClaudeBot',
+    operator: 'Anthropic',
+    category: 'training',
+    categoryLabel: 'Training / Corpus',
+    executesJs: false,
+    recommendedOpenGeo: 'Allow',
+    recommendedDual: 'Disallow',
+    notes: 'Crawler de corpus de Anthropic; no ejecuta JavaScript complejo.',
+  },
+  {
+    userAgent: 'Claude-User',
+    operator: 'Anthropic',
+    category: 'fetch',
+    categoryLabel: 'Fetch bajo demanda',
+    executesJs: false,
+    recommendedOpenGeo: 'Allow',
+    recommendedDual: 'Allow',
+    notes: 'Agente interactivo cuando un usuario comparte un enlace en Claude. Necesita acceso libre a HTML/llms.txt.',
+  },
+  {
+    userAgent: 'anthropic-ai',
+    operator: 'Anthropic',
+    category: 'training',
+    categoryLabel: 'Training / Legacy',
+    executesJs: false,
+    recommendedOpenGeo: 'Allow',
+    recommendedDual: 'Disallow',
+    notes: 'Identificador histórico complementario a ClaudeBot en directivas robots.txt.',
+  },
+  {
+    userAgent: 'PerplexityBot',
+    operator: 'Perplexity AI',
+    category: 'search',
+    categoryLabel: 'Search / RAG',
+    executesJs: false,
+    recommendedOpenGeo: 'Allow',
+    recommendedDual: 'Allow',
+    notes: 'Indexación para el motor de respuestas con citas directas de Perplexity.',
+  },
+  {
+    userAgent: 'Perplexity-User',
+    operator: 'Perplexity AI',
+    category: 'fetch',
+    categoryLabel: 'Fetch bajo demanda',
+    executesJs: false,
+    recommendedOpenGeo: 'Allow',
+    recommendedDual: 'Allow',
+    notes: 'Recuperación en vivo iniciada por consulta de usuario en Perplexity.',
+  },
+  {
+    userAgent: 'Google-Extended',
+    operator: 'Google',
+    category: 'training',
+    categoryLabel: 'Training / Gemini',
+    executesJs: false,
+    recommendedOpenGeo: 'Allow',
+    recommendedDual: 'Disallow',
+    notes: 'Control independiente de Googlebot para uso de contenido en entrenamiento Gemini/Vertex.',
+  },
+  {
+    userAgent: 'Googlebot',
+    operator: 'Google',
+    category: 'search',
+    categoryLabel: 'Search clásico + AI Overviews',
+    executesJs: true,
+    recommendedOpenGeo: 'Allow',
+    recommendedDual: 'Allow',
+    notes: 'Base tanto de Google Search como de AI Overviews. Requiere canonical, JSON-LD y HTML rápido.',
+  },
+  {
+    userAgent: 'Applebot-Extended',
+    operator: 'Apple',
+    category: 'training',
+    categoryLabel: 'Training / Apple Intelligence',
+    executesJs: false,
+    recommendedOpenGeo: 'Allow',
+    recommendedDual: 'Disallow',
+    notes: 'Controla la inclusión del contenido en el entrenamiento de modelos Apple Intelligence.',
+  },
+  {
+    userAgent: 'CCBot',
+    operator: 'Common Crawl',
+    category: 'training',
+    categoryLabel: 'Corpus abierto',
+    executesJs: false,
+    recommendedOpenGeo: 'Allow',
+    recommendedDual: 'Disallow',
+    notes: 'Alimenta datasets abiertos usados por múltiples modelos open-weights y académicos.',
+  },
+  {
+    userAgent: 'Amazonbot',
+    operator: 'Amazon',
+    category: 'search',
+    categoryLabel: 'Search / Alexa & Rufus',
+    executesJs: false,
+    recommendedOpenGeo: 'Allow',
+    recommendedDual: 'Allow',
+    notes: 'Rastreador de respuestas para asistentes de Amazon.',
+  },
+  {
+    userAgent: 'Meta-ExternalAgent',
+    operator: 'Meta',
+    category: 'fetch',
+    categoryLabel: 'Fetch + Training Meta AI',
+    executesJs: false,
+    recommendedOpenGeo: 'Allow',
+    recommendedDual: 'Disallow',
+    notes: 'Recupera contexto web para respuestas de Meta AI y entrenamiento.',
+  },
+] as const;

@@ -1,0 +1,53 @@
+{
+  "name": "ai-discovery-mcp",
+  "version": "1.0.0",
+  "description": "Servidor MCP determinista de AI Discovery (SEO + GEO): auditoría HTTP/Edge segura contra SSRF, escáner local de repositorios (9 stacks, 0 bytes out), matriz de 14 bots en robots.txt y generador de Pack SEO+GEO para 8 plataformas.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "ai-discovery-mcp": "dist/index.js"
+  },
+  "homepage": "https://geo.fenix.ninja/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fenixninja/ai-discovery-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fenixninja/ai-discovery-mcp/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node18 --banner:js='#!/usr/bin/env node\nimport { createRequire } from \"module\"; const require = createRequire(import.meta.url);' --outfile=dist/index.js && esbuild src/lib.ts --bundle --platform=node --format=esm --target=node18 --outfile=dist/lib.js && chmod +x dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js",
+    "test": "node test/unit.test.mjs && node test/smoke.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "ai-discovery",
+    "geo",
+    "seo",
+    "llms-txt",
+    "robots-txt",
+    "agent-json",
+    "json-ld",
+    "cloudflare",
+    "fenix-ninja"
+  ],
+  "author": "fenix.ninja",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0",
+    "zod": "^3.24.0"
+  }
+}
