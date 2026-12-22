@@ -101,18 +101,19 @@ Cuando esté conectado, ejecuta el prompt `onboarding-ai-discovery` y hazme las 
 ```text
 Usa el servidor MCP `ai-discovery`:
 1. Ejecuta `audit_live_domain` sobre https://MI-DOMINIO.com y comprueba si Cloudflare Managed robots.txt (Bot Preference Sync) o el WAF bloquean a GPTBot, ClaudeBot, ChatGPT-User o Claude-User.
-2. Ejecuta `scan_local_repo` sobre este repositorio (0 bytes out) y `check_robots_matrix` sobre mi robots.txt.
+2. Ejecuta `scan_local_repo` sobre este repositorio, `audit_aeo_readiness` sobre mi HTML principal y `check_robots_matrix` sobre mi robots.txt.
 3. Dame mi puntuación 0–100, prioriza los fallos críticos y genera los archivos que falten con `generate_discovery_pack`.
 ```
 
-## 4 Tools Deterministas
+## 5 Tools Deterministas
 
 | Tool | Red | Qué hace |
 |---|---|---|
 | **`audit_live_domain`** | HTTP/HTTPS público (anti-SSRF) | Audita un dominio público (`robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `.well-known/agent.json`, `canonical`, `JSON-LD`, `og:image`), detecta **Cloudflare Managed `robots.txt` / `Bot Preference Sync`** y bloqueos `403`/`cf-mitigated` contra `GPTBot`, `ClaudeBot`, `ChatGPT-User` y `Claude-User`, devolviendo score `0–100` y fixes accionables. |
-| **`scan_local_repo`** | **100 % local (`0 bytes out`)** | Detecta el stack (`github_pages`, `astro`, `nextjs`, `vercel`, `netlify`, `nginx`, `caddy`, `wordpress`, `shopify` o `static_html`), verifica `.nojekyll` / `_config.yml include: [".well-known"]`, artefactos faltantes o rotos y metadatos HTML/JSON-LD. |
-| **`check_robots_matrix`** | **100 % local (`0 bytes out`)** | Parser RFC 9309 que evalúa `robots.txt` bot a bot frente a la **matriz oficial de 14 bots** (OpenAI, Anthropic, Google, Perplexity, Apple, Common Crawl, Amazon, Meta) y detecta `Bot Preference Sync` / `Content-Signal`. |
-| **`generate_discovery_pack`** | **100 % local (`0 bytes out`)** | Genera `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `.well-known/agent.json`, snippet `<head>` con `JSON-LD @graph` y configuraciones listas para producción en **8 plataformas**: Vercel, Netlify, AWS CloudFront, GitHub Pages, Nginx, Caddy, WordPress y Shopify. |
+| **`audit_aeo_readiness`** | **100 % local** | Audita la preparación **AEO** (*Answer Engine Optimization*) de un HTML o archivo local: respuesta directa *answer-first* (35–75 palabras), jerarquía `H1→H2→H3`, texto visible sin JS, tablas atómicas (`≥3×3`), `max-snippet`/`nosnippet`, entidades huérfanas, integridad `FAQPage` y generador opcional `suggest_faq_schema`. |
+| **`scan_local_repo`** | **100 % local** | Detecta el stack (`github_pages`, `astro`, `nextjs`, `vercel`, `netlify`, `nginx`, `caddy`, `wordpress`, `shopify` o `static_html`), verifica `.nojekyll` / `_config.yml include: [".well-known"]`, artefactos faltantes o rotos y metadatos HTML/JSON-LD. |
+| **`check_robots_matrix`** | **100 % local** | Parser RFC 9309 que evalúa `robots.txt` bot a bot frente a la **matriz oficial de 26 bots 2026** (OpenAI, Anthropic, Google, Microsoft, Perplexity, Apple, Meta, Amazon, Common Crawl, ByteDance, Mistral y Cohere) y detecta `Bot Preference Sync` / `Content-Signal`. |
+| **`generate_discovery_pack`** | **100 % local** | Genera `robots.txt` (26 bots), `sitemap.xml`, `llms.txt`, `llms-full.txt`, `.well-known/agent.json`, snippet `<head>` con `JSON-LD @graph` y configuraciones listas para producción en **8 plataformas**: Vercel, Netlify, AWS CloudFront, GitHub Pages, Nginx, Caddy, WordPress y Shopify. |
 
 ## 3 Prompts de Onboarding Guiado
 - **`onboarding-ai-discovery`** — Flujo dual con preguntas guiadas para desarrolladores/consultores + protocolo determinista paso a paso para el agente IA.
@@ -121,7 +122,7 @@ Usa el servidor MCP `ai-discovery`:
 
 ## 4 MCP Resources (`geo://...`)
 - `geo://onboarding-guide` — Cuestionario dual y tabla de decisión (`open_geo` vs `dual_split` vs `defensive`).
-- `geo://bots-matrix` — Matriz JSON oficial de los 14 bots de búsqueda e IA.
+- `geo://bots-matrix` — Matriz JSON oficial de los 26 bots de búsqueda e IA (2026).
 - `geo://cloudflare-playbooks` — Solución a `Bot Preference Sync`, `403` en `ChatGPT-User`/`Claude-User` y `404` en `.well-known/agent.json` sobre GitHub Pages.
 - `geo://platforms-checklist` — Requisitos y trampas comunes en Vercel, Netlify, AWS CloudFront, GitHub Pages, Nginx, Caddy, WordPress y Shopify.
 
@@ -135,12 +136,12 @@ npm test
 ```
 
 ## Privacidad y Licencia
-- **Garantía `0 bytes out`:** `scan_local_repo`, `check_robots_matrix` y `generate_discovery_pack` se ejecutan **100 % en local** sin conexiones salientes.
+- **Ejecución local:** `audit_aeo_readiness`, `scan_local_repo`, `check_robots_matrix` y `generate_discovery_pack` se ejecutan **100 % en local** sin conexiones salientes.
 - **Protección SSRF en `audit_live_domain`:** único tool con red saliente; bloquea por defecto IPs privadas/loopback/link-local (`localhost`, `127.0.0.0/8`, `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `169.254.0.0/16`, `::1`, `::ffff:*`, `fc00::/7`, `fe80::/10`, `*.local`, `*.internal`) y re-valida cada salto de redirección (`redirect: 'manual'`, máx. 5 hops).
 - Código bajo licencia **MIT**.
 
 ## Ecosistema `fenix.ninja`
-- Guía AI Discovery (SEO + GEO): https://geo.fenix.ninja/
+- Guía AI Discovery (SEO + AEO + GEO): https://geo.fenix.ninja/
 - Hub Corporativo & `corporate-ai-mcp`: https://corporate.fenix.ninja/
 - Europa (EU AI Act) & `eu-ai-act-mcp`: https://europa.fenix.ninja/herramientas/mcp
 - Portfolio principal: https://fenix.ninja/

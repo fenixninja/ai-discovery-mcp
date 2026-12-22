@@ -17,7 +17,7 @@ export function buildOnboardingPromptText(args: {
         : 'Modo Desarrollador: combina preguntas rápidas de arquitectura con ejecución automática sobre el repositorio local y/o dominio en producción.';
 
   return [
-    `Onboarding guiado de AI Discovery (SEO + GEO) — Objetivo: ${targetLabel}`,
+    `Onboarding guiado de AI Discovery (SEO + AEO + GEO) — Objetivo: ${targetLabel}`,
     roleHeader,
     '',
     '### Bloque A — Preguntas guiadas para el desarrollador o consultor',
@@ -48,7 +48,7 @@ export function buildAuditRepoPromptText(args: {
   const liveDomain = args.live_domain?.trim();
 
   return [
-    `Audita el repositorio local "${repoPath}" para AI Discovery (SEO + GEO) siguiendo este flujo determinista:`,
+    `Audita el repositorio local "${repoPath}" para AI Discovery (SEO + AEO + GEO) siguiendo este flujo determinista:`,
     `1. Ejecuta \`scan_local_repo\` sobre \`${repoPath}\` (100 % local, 0 bytes out) para detectar el stack, verificar \`robots.txt\`, \`sitemap.xml\`, \`llms.txt\`, \`llms-full.txt\`, \`.well-known/agent.json\`, visibilidad Jekyll (\`.nojekyll\` o \`_config.yml include: [".well-known"]\`) y metadatos HTML/JSON-LD.`,
     '2. Si el repo contiene `robots.txt`, inspecciona los 14 bots con `check_robots_matrix` para detectar bloqueos accidentales a búsqueda o fetch bajo demanda (`OAI-SearchBot`, `ChatGPT-User`, `Claude-User`, `PerplexityBot`).',
     liveDomain
@@ -72,7 +72,7 @@ export function buildDiagnoseDomainPromptText(args: { domain: string }): string 
   ].join('\n');
 }
 
-export const GEO_ONBOARDING_GUIDE_MD = `# Guía de Onboarding AI Discovery (SEO + GEO) — \`ai-discovery-mcp\`
+export const GEO_ONBOARDING_GUIDE_MD = `# Guía de Onboarding AI Discovery (SEO + AEO + GEO) — \`ai-discovery-mcp\`
 
 > Referencia operativa alineada con [geo.fenix.ninja](https://geo.fenix.ninja/). Diseñada para guiar tanto a **desarrolladores / consultores** como a **agentes de IA**.
 

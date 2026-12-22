@@ -2275,7 +2275,7 @@ function buildLlmsFullTxt(params) {
     isEs ? "## 1. Prop\xF3sito y Propuesta de Valor" : "## 1. Purpose & Value Proposition",
     params.description,
     "",
-    isEs ? "## 2. Contrato de Descubrimiento (SEO + GEO)" : "## 2. AI Discovery Contract (SEO + GEO)",
+    isEs ? "## 2. Contrato de Descubrimiento (SEO + AEO + GEO)" : "## 2. AI Discovery Contract (SEO + AEO + GEO)",
     `- ${params.origin}/robots.txt`,
     `- ${params.origin}/sitemap.xml`,
     `- ${params.origin}/llms.txt`,
@@ -2671,7 +2671,7 @@ exclude:
             filename: "wp-content/mu-plugins/ai-discovery.php",
             content: `<?php
 /**
- * Plugin Name: AI Discovery (SEO + GEO)
+ * Plugin Name: AI Discovery (SEO + AEO + GEO)
  * Description: Extiende robots.txt para bots de IA y a\xF1ade enlaces alternate hacia llms.txt.
  */
 
@@ -2729,7 +2729,7 @@ add_action('wp_head', function () {
         files: [
           {
             filename: "templates/robots.txt.liquid",
-            content: `# Shopify AI Discovery (SEO + GEO)
+            content: `# Shopify AI Discovery (SEO + AEO + GEO)
 # LLMs: {{ shop.url }}/llms.txt
 
 {%- for group in robots.default_groups -%}

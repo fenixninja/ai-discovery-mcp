@@ -23883,7 +23883,7 @@ function buildLlmsFullTxt(params) {
     isEs ? "## 1. Prop\xF3sito y Propuesta de Valor" : "## 1. Purpose & Value Proposition",
     params.description,
     "",
-    isEs ? "## 2. Contrato de Descubrimiento (SEO + GEO)" : "## 2. AI Discovery Contract (SEO + GEO)",
+    isEs ? "## 2. Contrato de Descubrimiento (SEO + AEO + GEO)" : "## 2. AI Discovery Contract (SEO + AEO + GEO)",
     `- ${params.origin}/robots.txt`,
     `- ${params.origin}/sitemap.xml`,
     `- ${params.origin}/llms.txt`,
@@ -24279,7 +24279,7 @@ exclude:
             filename: "wp-content/mu-plugins/ai-discovery.php",
             content: `<?php
 /**
- * Plugin Name: AI Discovery (SEO + GEO)
+ * Plugin Name: AI Discovery (SEO + AEO + GEO)
  * Description: Extiende robots.txt para bots de IA y a\xF1ade enlaces alternate hacia llms.txt.
  */
 
@@ -24337,7 +24337,7 @@ add_action('wp_head', function () {
         files: [
           {
             filename: "templates/robots.txt.liquid",
-            content: `# Shopify AI Discovery (SEO + GEO)
+            content: `# Shopify AI Discovery (SEO + AEO + GEO)
 # LLMs: {{ shop.url }}/llms.txt
 
 {%- for group in robots.default_groups -%}
@@ -24851,7 +24851,7 @@ function buildOnboardingPromptText(args) {
   const targetLabel = args.target?.trim() || "no especificado a\xFAn (preguntar al usuario)";
   const roleHeader = role === "agent" ? "Modo Agente IA: ejecuta el protocolo determinista sin inventar datos y pregunta al humano solo lo que falte tras inspeccionar el entorno." : role === "consultant" ? "Modo Consultor SEO/GEO: gu\xEDa al cliente negocio por negocio con preguntas ejecutivas y traduce sus respuestas a artefactos t\xE9cnicos verificables." : "Modo Desarrollador: combina preguntas r\xE1pidas de arquitectura con ejecuci\xF3n autom\xE1tica sobre el repositorio local y/o dominio en producci\xF3n.";
   return [
-    `Onboarding guiado de AI Discovery (SEO + GEO) \u2014 Objetivo: ${targetLabel}`,
+    `Onboarding guiado de AI Discovery (SEO + AEO + GEO) \u2014 Objetivo: ${targetLabel}`,
     roleHeader,
     "",
     "### Bloque A \u2014 Preguntas guiadas para el desarrollador o consultor",
@@ -24877,7 +24877,7 @@ function buildAuditRepoPromptText(args) {
   const repoPath = args.repo_path?.trim() || ".";
   const liveDomain = args.live_domain?.trim();
   return [
-    `Audita el repositorio local "${repoPath}" para AI Discovery (SEO + GEO) siguiendo este flujo determinista:`,
+    `Audita el repositorio local "${repoPath}" para AI Discovery (SEO + AEO + GEO) siguiendo este flujo determinista:`,
     `1. Ejecuta \`scan_local_repo\` sobre \`${repoPath}\` (100 % local, 0 bytes out) para detectar el stack, verificar \`robots.txt\`, \`sitemap.xml\`, \`llms.txt\`, \`llms-full.txt\`, \`.well-known/agent.json\`, visibilidad Jekyll (\`.nojekyll\` o \`_config.yml include: [".well-known"]\`) y metadatos HTML/JSON-LD.`,
     "2. Si el repo contiene `robots.txt`, inspecciona los 14 bots con `check_robots_matrix` para detectar bloqueos accidentales a b\xFAsqueda o fetch bajo demanda (`OAI-SearchBot`, `ChatGPT-User`, `Claude-User`, `PerplexityBot`).",
     liveDomain ? `3. Compara el repo frente a producci\xF3n ejecutando \`audit_live_domain\` sobre \`${liveDomain}\` para detectar discrepancias introducidas por Cloudflare (\`Bot Preference Sync\`, \`403\`/\`cf-mitigated\`, cach\xE9 antigua o 404 en \`.well-known/agent.json\`).` : "3. Pregunta si existe un dominio p\xFAblico desplegado para contrastar con `audit_live_domain` (opcional).",
@@ -24897,7 +24897,7 @@ function buildDiagnoseDomainPromptText(args) {
     "3. Si faltan artefactos, genera el pack completo con `generate_discovery_pack` y entrega los pasos P0/P1/P2 junto con los comandos `curl` de validaci\xF3n."
   ].join("\n");
 }
-var GEO_ONBOARDING_GUIDE_MD = `# Gu\xEDa de Onboarding AI Discovery (SEO + GEO) \u2014 \`ai-discovery-mcp\`
+var GEO_ONBOARDING_GUIDE_MD = `# Gu\xEDa de Onboarding AI Discovery (SEO + AEO + GEO) \u2014 \`ai-discovery-mcp\`
 
 > Referencia operativa alineada con [geo.fenix.ninja](https://geo.fenix.ninja/). Dise\xF1ada para guiar tanto a **desarrolladores / consultores** como a **agentes de IA**.
 
@@ -25150,7 +25150,7 @@ server.tool(
 );
 server.prompt(
   "onboarding-ai-discovery",
-  "Flujo guiado dual (preguntas para desarrollador/consultor + protocolo determinista para el agente IA) para auditar y desplegar el Pack SEO + GEO completo.",
+  "Flujo guiado dual (preguntas para desarrollador/consultor + protocolo determinista para el agente IA) para auditar y desplegar el Pack SEO + AEO + GEO completo.",
   {
     target: external_exports.string().optional().describe("Dominio o ruta local del proyecto objetivo"),
     role: external_exports.enum(["agent", "developer", "consultant"]).default("developer").describe("Audiencia principal de la sesi\xF3n (agent, developer o consultant)")

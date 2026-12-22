@@ -215,7 +215,7 @@ server.tool(
 
 server.prompt(
   'onboarding-ai-discovery',
-  'Flujo guiado dual (preguntas para desarrollador/consultor + protocolo determinista para el agente IA) para auditar y desplegar el Pack SEO + GEO completo.',
+  'Flujo guiado dual (preguntas para desarrollador/consultor + protocolo determinista para el agente IA) para auditar y desplegar el Pack SEO + AEO + GEO completo.',
   {
     target: z.string().optional().describe('Dominio o ruta local del proyecto objetivo'),
     role: z
