@@ -2,6 +2,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { z } from 'zod';
 import {
+  auditAeoReadiness,
   auditLiveDomain,
   checkRobotsMatrix,
   generateDiscoveryPack,
@@ -19,7 +20,7 @@ import {
 
 const server = new McpServer({
   name: 'ai-discovery-mcp',
-  version: '1.0.0',
+  version: '1.1.0',
 });
 
 function jsonResult(data: unknown) {
@@ -41,7 +42,7 @@ function errorResult(err: unknown) {
   };
 }
 
-// ==================== 4 DETERMINISTIC MCP TOOLS ====================
+// ==================== 5 DETERMINISTIC MCP TOOLS ====================
 
 // 1. audit_live_domain (Outbound HTTP/HTTPS only; SSRF-safe)
 server.tool(
@@ -90,10 +91,10 @@ server.tool(
   }
 );
 
-// 3. check_robots_matrix (100% local, 0 bytes out)
+// 3. check_robots_matrix (100% local)
 server.tool(
   'check_robots_matrix',
-  'Parser RFC 9309 100 % local (0 bytes out) que evalúa un robots.txt bot a bot frente a la matriz oficial de 14 bots de IA (OpenAI, Anthropic, Google, Perplexity, Apple, Common Crawl, Amazon, Meta) y detecta señales de Cloudflare Managed robots.txt / Bot Preference Sync.',
+  'Parser RFC 9309 100 % local que evalúa un robots.txt bot a bot frente a la matriz oficial de 26 bots de IA (OpenAI, Anthropic, Google, Microsoft, Perplexity, Apple, Common Crawl, Amazon, Meta, ByteDance, Mistral y Cohere) y detecta señales de Cloudflare Managed robots.txt / Bot Preference Sync.',
   {
     robots_txt: z
       .string()
@@ -113,10 +114,10 @@ server.tool(
   }
 );
 
-// 4. generate_discovery_pack (100% local, 0 bytes out)
+// 4. generate_discovery_pack (100% local)
 server.tool(
   'generate_discovery_pack',
-  'Generador 100 % local (0 bytes out) del Pack SEO + GEO completo: robots.txt (14 bots), sitemap.xml, llms.txt, llms-full.txt, .well-known/agent.json, snippet <head> (canonical, alternate, OpenGraph y JSON-LD @graph) y configuración lista para Vercel, Netlify, AWS CloudFront, GitHub Pages, Nginx, Caddy, WordPress y Shopify.',
+  'Generador 100 % local del Pack SEO + AEO + GEO completo: robots.txt (26 bots), sitemap.xml, llms.txt, llms-full.txt, .well-known/agent.json, snippet <head> (canonical, alternate, OpenGraph y JSON-LD @graph) y configuración lista para Vercel, Netlify, AWS CloudFront, GitHub Pages, Nginx, Caddy, WordPress y Shopify.',
   {
     site_name: z.string().min(1).describe('Nombre del sitio o empresa'),
     domain: z.string().min(1).describe('Dominio o URL canónica (ej. "https://acme.com")'),
@@ -171,6 +172,38 @@ server.tool(
   async (args) => {
     try {
       const result = generateDiscoveryPack(args);
+      return jsonResult(result);
+    } catch (err) {
+      return errorResult(err);
+    }
+  }
+);
+
+// 5. audit_aeo_readiness (100% local)
+server.tool(
+  'audit_aeo_readiness',
+  'Auditoría AEO (Answer Engine Optimization) 100 % local sin llamadas externas: evalúa respuesta directa answer-first (35–75 palabras), jerarquía H1→H2→H3, contenido visible sin JavaScript, tablas comparativas atómicas (>=3×3), elegibilidad max-snippet/nosnippet, entidades huérfanas e integridad de FAQPage JSON-LD, con generador opcional de esqueleto FAQPage.',
+  {
+    html: z
+      .string()
+      .optional()
+      .describe('Contenido HTML crudo a evaluar (alternativa a file_path)'),
+    file_path: z
+      .string()
+      .optional()
+      .describe('Ruta a un archivo HTML local a evaluar'),
+    max_snippet_check: z
+      .boolean()
+      .default(true)
+      .describe('Comprobar directivas nosnippet, data-nosnippet y max-snippet restrictivo'),
+    suggest_faq_schema: z
+      .boolean()
+      .default(false)
+      .describe('Si es true, genera un esqueleto FAQPage JSON-LD a partir de encabezados H2/H3 en forma de pregunta'),
+  },
+  async (args) => {
+    try {
+      const result = auditAeoReadiness(args);
       return jsonResult(result);
     } catch (err) {
       return errorResult(err);

@@ -1,7 +1,7 @@
 {
   "name": "ai-discovery-mcp",
-  "version": "1.0.0",
-  "description": "Servidor MCP determinista de AI Discovery (SEO + GEO): auditoría HTTP/Edge segura contra SSRF, escáner local de repositorios (9 stacks, 0 bytes out), matriz de 14 bots en robots.txt y generador de Pack SEO+GEO para 8 plataformas.",
+  "version": "1.1.0",
+  "description": "Servidor MCP determinista de AI Discovery (SEO + AEO + GEO): auditoría HTTP/Edge segura contra SSRF, auditoría local AEO (Answer Engine Optimization), escáner local de repositorios (9 stacks), matriz de 26 bots en robots.txt y generador de Pack SEO+AEO+GEO para 8 plataformas.",
   "type": "module",
   "main": "dist/index.js",
   "bin": {
@@ -29,6 +29,7 @@
   "keywords": [
     "mcp",
     "ai-discovery",
+    "aeo",
     "geo",
     "seo",
     "llms-txt",

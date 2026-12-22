@@ -3259,8 +3259,8 @@ var require_utils = __commonJS({
       }
       return ind;
     }
-    function removeDotSegments(path2) {
-      let input = path2;
+    function removeDotSegments(path3) {
+      let input = path3;
       const output = [];
       let nextSlash = -1;
       let len = 0;
@@ -3334,11 +3334,11 @@ var require_utils = __commonJS({
       }
       return output.join("");
     }
-    function removeDotSegmentsRelative(path2) {
-      if (path2 === "" || path2[0] === "/") {
-        return removeDotSegments(path2);
+    function removeDotSegmentsRelative(path3) {
+      if (path3 === "" || path3[0] === "/") {
+        return removeDotSegments(path3);
       }
-      const segments = path2.split("/");
+      const segments = path3.split("/");
       const last = segments.length - 1;
       const output = [];
       let trailingDirectory = false;
@@ -3701,8 +3701,8 @@ var require_schemes = __commonJS({
       }
       if (wsComponent.resourceName) {
         const queryIndex = wsComponent.resourceName.indexOf("?");
-        const path2 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-        wsComponent.path = path2 && path2 !== "/" ? path2 : void 0;
+        const path3 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+        wsComponent.path = path3 && path3 !== "/" ? path3 : void 0;
         wsComponent.query = queryIndex === -1 ? void 0 : wsComponent.resourceName.slice(queryIndex + 1);
         wsComponent.resourceName = void 0;
       }
@@ -7239,12 +7239,12 @@ var require_dist = __commonJS({
         throw new Error(`Unknown format "${name}"`);
       return f;
     };
-    function addFormats(ajv, list, fs2, exportName) {
+    function addFormats(ajv, list, fs3, exportName) {
       var _a;
       var _b;
       (_a = (_b = ajv.opts.code).formats) !== null && _a !== void 0 ? _a : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
       for (const f of list)
-        ajv.addFormat(f, fs2[f]);
+        ajv.addFormat(f, fs3[f]);
     }
     module.exports = exports = formatsPlugin;
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -7730,8 +7730,8 @@ function getErrorMap() {
 
 // node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
-  const { data, path: path2, errorMaps, issueData } = params;
-  const fullPath = [...path2, ...issueData.path || []];
+  const { data, path: path3, errorMaps, issueData } = params;
+  const fullPath = [...path3, ...issueData.path || []];
   const fullIssue = {
     ...issueData,
     path: fullPath
@@ -7847,11 +7847,11 @@ var errorUtil;
 
 // node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path2, key) {
+  constructor(parent, value, path3, key) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
-    this._path = path2;
+    this._path = path3;
     this._key = key;
   }
   get path() {
@@ -11489,10 +11489,10 @@ function assignProp(target, prop, value) {
     configurable: true
   });
 }
-function getElementAtPath(obj, path2) {
-  if (!path2)
+function getElementAtPath(obj, path3) {
+  if (!path3)
     return obj;
-  return path2.reduce((acc, key) => acc?.[key], obj);
+  return path3.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -11812,11 +11812,11 @@ function aborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path2, issues) {
+function prefixIssues(path3, issues) {
   return issues.map((iss) => {
     var _a;
     (_a = iss).path ?? (_a.path = []);
-    iss.path.unshift(path2);
+    iss.path.unshift(path3);
     return iss;
   });
 }
@@ -15229,11 +15229,11 @@ function normalizeObjectSchema(schema) {
   }
   return void 0;
 }
-function getDotPath(path2) {
-  if (path2.length === 0) {
+function getDotPath(path3) {
+  if (path3.length === 0) {
     return "object root";
   }
-  return path2.reduce((acc, seg, index) => {
+  return path3.reduce((acc, seg, index) => {
     if (index === 0) {
       return String(seg);
     }
@@ -21608,15 +21608,36 @@ var StdioServerTransport = class {
 
 // src/bots.ts
 var AI_BOTS_MATRIX = [
+  // --- Búsqueda IA / Índice y Grounding (10) ---
   {
-    userAgent: "GPTBot",
-    operator: "OpenAI",
-    category: "training",
-    categoryLabel: "Training / Corpus",
+    userAgent: "Googlebot",
+    operator: "Google",
+    category: "search",
+    categoryLabel: "Search cl\xE1sico + AI Overviews",
+    executesJs: true,
+    recommendedOpenGeo: "Allow",
+    recommendedDual: "Allow",
+    notes: "Base tanto de Google Search como de AI Overviews. Requiere canonical, JSON-LD y HTML r\xE1pido."
+  },
+  {
+    userAgent: "GoogleOther",
+    operator: "Google",
+    category: "search",
+    categoryLabel: "Search / Grounding auxiliar",
     executesJs: false,
     recommendedOpenGeo: "Allow",
-    recommendedDual: "Disallow",
-    notes: "Rastreador principal de OpenAI para entrenar modelos fundacionales. Respeta robots.txt."
+    recommendedDual: "Allow",
+    notes: "Rastreador gen\xE9rico de Google para investigaci\xF3n, cach\xE9 y sistemas auxiliares."
+  },
+  {
+    userAgent: "Bingbot",
+    operator: "Microsoft",
+    category: "search",
+    categoryLabel: "Search cl\xE1sico + Copilot",
+    executesJs: true,
+    recommendedOpenGeo: "Allow",
+    recommendedDual: "Allow",
+    notes: "Indexa contenido para Bing Search y Microsoft Copilot."
   },
   {
     userAgent: "OAI-SearchBot",
@@ -21629,44 +21650,24 @@ var AI_BOTS_MATRIX = [
     notes: "Indexa p\xE1ginas para SearchGPT / ChatGPT Search y citaciones con enlace directo."
   },
   {
-    userAgent: "ChatGPT-User",
+    userAgent: "OAI-AdsBot",
     operator: "OpenAI",
-    category: "fetch",
-    categoryLabel: "Fetch bajo demanda",
+    category: "search",
+    categoryLabel: "Validaci\xF3n comercial OpenAI",
     executesJs: false,
     recommendedOpenGeo: "Allow",
     recommendedDual: "Allow",
-    notes: "Se dispara en tiempo real cuando un usuario pide a ChatGPT consultar una URL. Suele chocar con Cloudflare 403."
+    notes: "Valida contenido y seguridad en p\xE1ginas enlazadas desde formatos comerciales de OpenAI."
   },
   {
-    userAgent: "ClaudeBot",
+    userAgent: "Claude-SearchBot",
     operator: "Anthropic",
-    category: "training",
-    categoryLabel: "Training / Corpus",
-    executesJs: false,
-    recommendedOpenGeo: "Allow",
-    recommendedDual: "Disallow",
-    notes: "Crawler de corpus de Anthropic; no ejecuta JavaScript complejo."
-  },
-  {
-    userAgent: "Claude-User",
-    operator: "Anthropic",
-    category: "fetch",
-    categoryLabel: "Fetch bajo demanda",
+    category: "search",
+    categoryLabel: "Search / RAG",
     executesJs: false,
     recommendedOpenGeo: "Allow",
     recommendedDual: "Allow",
-    notes: "Agente interactivo cuando un usuario comparte un enlace en Claude. Necesita acceso libre a HTML/llms.txt."
-  },
-  {
-    userAgent: "anthropic-ai",
-    operator: "Anthropic",
-    category: "training",
-    categoryLabel: "Training / Legacy",
-    executesJs: false,
-    recommendedOpenGeo: "Allow",
-    recommendedDual: "Disallow",
-    notes: "Identificador hist\xF3rico complementario a ClaudeBot en directivas robots.txt."
+    notes: "Indexaci\xF3n dedicada para funciones de b\xFAsqueda en Claude."
   },
   {
     userAgent: "PerplexityBot",
@@ -21679,6 +21680,57 @@ var AI_BOTS_MATRIX = [
     notes: "Indexaci\xF3n para el motor de respuestas con citas directas de Perplexity."
   },
   {
+    userAgent: "Meta-WebIndexer",
+    operator: "Meta",
+    category: "search",
+    categoryLabel: "Search / \xCDndice Meta AI",
+    executesJs: false,
+    recommendedOpenGeo: "Allow",
+    recommendedDual: "Allow",
+    notes: "Indexa p\xE1ginas para funciones de b\xFAsqueda y respuestas en Meta AI."
+  },
+  {
+    userAgent: "Amzn-SearchBot",
+    operator: "Amazon",
+    category: "search",
+    categoryLabel: "Search / Compras y asistentes",
+    executesJs: false,
+    recommendedOpenGeo: "Allow",
+    recommendedDual: "Allow",
+    notes: "Indexa contenido para b\xFAsqueda conversacional y asistentes de Amazon."
+  },
+  {
+    userAgent: "Applebot",
+    operator: "Apple",
+    category: "search",
+    categoryLabel: "Search / Siri & Spotlight",
+    executesJs: true,
+    recommendedOpenGeo: "Allow",
+    recommendedDual: "Allow",
+    notes: "Indexaci\xF3n est\xE1ndar para Apple Search, Spotlight, Safari y Siri."
+  },
+  // --- Fetch en vivo disparado por usuario (5) ---
+  {
+    userAgent: "ChatGPT-User",
+    operator: "OpenAI",
+    category: "fetch",
+    categoryLabel: "Fetch bajo demanda",
+    executesJs: false,
+    recommendedOpenGeo: "Allow",
+    recommendedDual: "Allow",
+    notes: "Se dispara en tiempo real cuando un usuario pide a ChatGPT consultar una URL. Suele chocar con Cloudflare 403."
+  },
+  {
+    userAgent: "Claude-User",
+    operator: "Anthropic",
+    category: "fetch",
+    categoryLabel: "Fetch bajo demanda",
+    executesJs: false,
+    recommendedOpenGeo: "Allow",
+    recommendedDual: "Allow",
+    notes: "Agente interactivo cuando un usuario comparte un enlace en Claude. Necesita acceso libre a HTML/llms.txt."
+  },
+  {
     userAgent: "Perplexity-User",
     operator: "Perplexity AI",
     category: "fetch",
@@ -21687,6 +21739,57 @@ var AI_BOTS_MATRIX = [
     recommendedOpenGeo: "Allow",
     recommendedDual: "Allow",
     notes: "Recuperaci\xF3n en vivo iniciada por consulta de usuario en Perplexity."
+  },
+  {
+    userAgent: "Meta-ExternalFetcher",
+    operator: "Meta",
+    category: "fetch",
+    categoryLabel: "Fetch bajo demanda",
+    executesJs: false,
+    recommendedOpenGeo: "Allow",
+    recommendedDual: "Allow",
+    notes: "Recuperaci\xF3n en vivo iniciada por interacci\xF3n de usuario en Meta AI."
+  },
+  {
+    userAgent: "Amzn-User",
+    operator: "Amazon",
+    category: "fetch",
+    categoryLabel: "Fetch bajo demanda",
+    executesJs: false,
+    recommendedOpenGeo: "Allow",
+    recommendedDual: "Allow",
+    notes: "Recuperaci\xF3n bajo demanda en tareas de b\xFAsqueda y compra en Amazon."
+  },
+  // --- Entrenamiento / Corpus y Tokens de Control (11) ---
+  {
+    userAgent: "GPTBot",
+    operator: "OpenAI",
+    category: "training",
+    categoryLabel: "Training / Corpus",
+    executesJs: false,
+    recommendedOpenGeo: "Allow",
+    recommendedDual: "Disallow",
+    notes: "Rastreador principal de OpenAI para entrenar modelos fundacionales. Respeta robots.txt."
+  },
+  {
+    userAgent: "ClaudeBot",
+    operator: "Anthropic",
+    category: "training",
+    categoryLabel: "Training / Corpus",
+    executesJs: false,
+    recommendedOpenGeo: "Allow",
+    recommendedDual: "Disallow",
+    notes: "Crawler de corpus de Anthropic; no ejecuta JavaScript complejo."
+  },
+  {
+    userAgent: "anthropic-ai",
+    operator: "Anthropic",
+    category: "training",
+    categoryLabel: "Training / Legacy",
+    executesJs: false,
+    recommendedOpenGeo: "Allow",
+    recommendedDual: "Disallow",
+    notes: "Identificador hist\xF3rico complementario a ClaudeBot en directivas robots.txt."
   },
   {
     userAgent: "Google-Extended",
@@ -21699,16 +21802,6 @@ var AI_BOTS_MATRIX = [
     notes: "Control independiente de Googlebot para uso de contenido en entrenamiento Gemini/Vertex."
   },
   {
-    userAgent: "Googlebot",
-    operator: "Google",
-    category: "search",
-    categoryLabel: "Search cl\xE1sico + AI Overviews",
-    executesJs: true,
-    recommendedOpenGeo: "Allow",
-    recommendedDual: "Allow",
-    notes: "Base tanto de Google Search como de AI Overviews. Requiere canonical, JSON-LD y HTML r\xE1pido."
-  },
-  {
     userAgent: "Applebot-Extended",
     operator: "Apple",
     category: "training",
@@ -21717,6 +21810,26 @@ var AI_BOTS_MATRIX = [
     recommendedOpenGeo: "Allow",
     recommendedDual: "Disallow",
     notes: "Controla la inclusi\xF3n del contenido en el entrenamiento de modelos Apple Intelligence."
+  },
+  {
+    userAgent: "Meta-ExternalAgent",
+    operator: "Meta",
+    category: "training",
+    categoryLabel: "Training / Meta AI",
+    executesJs: false,
+    recommendedOpenGeo: "Allow",
+    recommendedDual: "Disallow",
+    notes: "Recopila contexto web para entrenamiento de modelos de Meta AI."
+  },
+  {
+    userAgent: "Amazonbot",
+    operator: "Amazon",
+    category: "training",
+    categoryLabel: "Training / Corpus Amazon",
+    executesJs: false,
+    recommendedOpenGeo: "Allow",
+    recommendedDual: "Disallow",
+    notes: "Rastreador de corpus y sistemas internos de Amazon."
   },
   {
     userAgent: "CCBot",
@@ -21729,24 +21842,34 @@ var AI_BOTS_MATRIX = [
     notes: "Alimenta datasets abiertos usados por m\xFAltiples modelos open-weights y acad\xE9micos."
   },
   {
-    userAgent: "Amazonbot",
-    operator: "Amazon",
-    category: "search",
-    categoryLabel: "Search / Alexa & Rufus",
-    executesJs: false,
-    recommendedOpenGeo: "Allow",
-    recommendedDual: "Allow",
-    notes: "Rastreador de respuestas para asistentes de Amazon."
-  },
-  {
-    userAgent: "Meta-ExternalAgent",
-    operator: "Meta",
-    category: "fetch",
-    categoryLabel: "Fetch + Training Meta AI",
+    userAgent: "Bytespider",
+    operator: "ByteDance",
+    category: "training",
+    categoryLabel: "Training / Corpus masivo",
     executesJs: false,
     recommendedOpenGeo: "Allow",
     recommendedDual: "Disallow",
-    notes: "Recupera contexto web para respuestas de Meta AI y entrenamiento."
+    notes: "Rastreador masivo asociado a ByteDance; suele gestionarse con l\xEDmites o Disallow en modo dual."
+  },
+  {
+    userAgent: "MistralBot",
+    operator: "Mistral AI",
+    category: "training",
+    categoryLabel: "Training / Corpus Mistral",
+    executesJs: false,
+    recommendedOpenGeo: "Allow",
+    recommendedDual: "Disallow",
+    notes: "Rastreador para entrenamiento e \xEDndices de modelos de Mistral AI."
+  },
+  {
+    userAgent: "cohere-ai",
+    operator: "Cohere",
+    category: "training",
+    categoryLabel: "Training / Corpus Cohere",
+    executesJs: false,
+    recommendedOpenGeo: "Allow",
+    recommendedDual: "Disallow",
+    notes: "Rastreador de corpus para modelos empresariales de Cohere."
   }
 ];
 
@@ -24350,6 +24473,378 @@ function generateDiscoveryPack(input) {
   };
 }
 
+// src/aeo.ts
+import fs2 from "node:fs";
+import path2 from "node:path";
+var ORPHAN_START_RE = /^(?:este|esta|estos|estas|eso|esa|esos|esas|ello|dicho|dicha|como\s+vimos|como\s+se\s+indic[oó]|this|these|that|those|it|as\s+mentioned)\b/i;
+var QUESTION_HEADING_RE = /(?:^¿.+\?$|^(?:what|how|why|when|where|which|who|can|does|is|are)\b.+\?$|^(?:qu[eé]|c[oó]mo|por\s+qu[eé]|cu[aá]ndo|d[oó]nde|cu[aá]l|qui[eé]n)\b)/i;
+function decodeBasicEntities(input) {
+  return input.replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&lt;/gi, "<").replace(/&gt;/gi, ">").replace(/&quot;/gi, '"').replace(/&#39;/gi, "'");
+}
+function stripTags(html) {
+  return decodeBasicEntities(
+    html.replace(/<(script|style|noscript)[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ").replace(/<[^>]+>/g, " ")
+  ).replace(/\s+/g, " ").trim();
+}
+function countWords(text) {
+  const clean = text.trim();
+  if (!clean) return 0;
+  return clean.split(/\s+/).filter(Boolean).length;
+}
+function gradeFromScore(score) {
+  if (score >= 85) return "EXCELLENT";
+  if (score >= 70) return "GOOD";
+  if (score >= 50) return "FAIR";
+  return "POOR";
+}
+function countJsonLdFaq(html) {
+  const scriptRe = /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  let blocks = 0;
+  let questions = 0;
+  let m;
+  while ((m = scriptRe.exec(html)) !== null) {
+    try {
+      const parsed = JSON.parse(m[1].trim());
+      const nodes = Array.isArray(parsed["@graph"]) ? parsed["@graph"] : [parsed];
+      for (const node of nodes) {
+        const typeVal = node["@type"];
+        const isFaq = typeVal === "FAQPage" || Array.isArray(typeVal) && typeVal.includes("FAQPage");
+        if (isFaq) {
+          blocks++;
+          const mainEntity = node["mainEntity"];
+          if (Array.isArray(mainEntity)) {
+            questions += mainEntity.length;
+          } else if (mainEntity && typeof mainEntity === "object") {
+            questions += 1;
+          }
+        }
+      }
+    } catch {
+    }
+  }
+  return { blocks, questions, duplicate: blocks > 1 };
+}
+function extractHeadings(html) {
+  const cleanHtml = html.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, (match) => " ".repeat(match.length));
+  const headingRe = /<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi;
+  const out = [];
+  let m;
+  while ((m = headingRe.exec(cleanHtml)) !== null) {
+    const level = Number(m[1]);
+    const text = stripTags(m[2]);
+    if (text) {
+      out.push({
+        level,
+        text,
+        index: m.index,
+        endIndex: m.index + m[0].length
+      });
+    }
+  }
+  return out;
+}
+function countAtomicTables(html) {
+  const tableRe = /<table\b[^>]*>([\s\S]*?)<\/table>/gi;
+  let count = 0;
+  let m;
+  while ((m = tableRe.exec(html)) !== null) {
+    const inner = m[1];
+    const rowRe = /<tr\b[^>]*>([\s\S]*?)<\/tr>/gi;
+    let rows = 0;
+    let maxCols = 0;
+    let rm;
+    while ((rm = rowRe.exec(inner)) !== null) {
+      rows++;
+      const cols = (rm[1].match(/<(?:td|th)\b/gi) || []).length;
+      if (cols > maxCols) maxCols = cols;
+    }
+    if (rows >= 3 && maxCols >= 3) {
+      count++;
+    }
+  }
+  return count;
+}
+function extractFirstParagraphAfter(html, startIndex) {
+  const slice = html.slice(startIndex, startIndex + 2500);
+  const pMatch = /<p\b[^>]*>([\s\S]*?)<\/p>/i.exec(slice);
+  if (!pMatch) return "";
+  return stripTags(pMatch[1]);
+}
+function detectSnippetBlocking(html) {
+  const metaRobotsRe = /<meta\b[^>]*name=["'](?:robots|googlebot)["'][^>]*>/gi;
+  let hasNosnippet = false;
+  let hasRestrictiveMaxSnippet = false;
+  let m;
+  while ((m = metaRobotsRe.exec(html)) !== null) {
+    const tag = m[0];
+    if (/nosnippet/i.test(tag) && !/max-snippet\s*:\s*-1/i.test(tag)) {
+      hasNosnippet = true;
+    }
+    const maxMatch = /max-snippet\s*:\s*(\d+)/i.exec(tag);
+    if (maxMatch && Number(maxMatch[1]) >= 0 && Number(maxMatch[1]) < 120) {
+      hasRestrictiveMaxSnippet = true;
+    }
+  }
+  if (/data-nosnippet/i.test(html)) {
+    hasNosnippet = true;
+  }
+  return { hasNosnippet, hasRestrictiveMaxSnippet };
+}
+function auditAeoReadiness(input) {
+  let rawHtml = "";
+  let source = "html";
+  if (typeof input.html === "string" && input.html.trim().length > 0) {
+    rawHtml = input.html;
+    source = "html";
+  } else if (typeof input.file_path === "string" && input.file_path.trim().length > 0) {
+    const resolved = path2.resolve(input.file_path);
+    if (!fs2.existsSync(resolved) || !fs2.statSync(resolved).isFile()) {
+      throw new Error(`No existe el archivo HTML local: ${resolved}`);
+    }
+    rawHtml = fs2.readFileSync(resolved, "utf-8");
+    source = "file_path";
+  } else {
+    throw new Error('Debes proporcionar "html" o "file_path" para ejecutar audit_aeo_readiness.');
+  }
+  const maxSnippetCheck = input.max_snippet_check !== false;
+  const suggestFaq = input.suggest_faq_schema === true;
+  const rawWithoutScripts = rawHtml.replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<!--[\s\S]*?-->/g, " ");
+  const visibleText = decodeBasicEntities(rawWithoutScripts.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+  const visibleChars = visibleText.length;
+  const headings = extractHeadings(rawHtml);
+  const h1Count = headings.filter((h) => h.level === 1).length;
+  const h2Count = headings.filter((h) => h.level === 2).length;
+  const h3Count = headings.filter((h) => h.level === 3).length;
+  const hierarchySkips = [];
+  for (let i = 1; i < headings.length; i++) {
+    const prev = headings[i - 1].level;
+    const curr = headings[i].level;
+    if (curr > prev + 1) {
+      hierarchySkips.push(`H${prev} -> H${curr} ("${headings[i].text.slice(0, 48)}")`);
+    }
+  }
+  const firstH1 = headings.find((h) => h.level === 1);
+  const firstParagraph = firstH1 ? extractFirstParagraphAfter(rawHtml, firstH1.endIndex) : (() => {
+    const pm = /<p\b[^>]*>([\s\S]*?)<\/p>/i.exec(rawHtml);
+    return pm ? stripTags(pm[1]) : "";
+  })();
+  const firstParagraphWords = countWords(firstParagraph);
+  const tables3x3Count = countAtomicTables(rawHtml);
+  const orphanEntityWarnings = [];
+  const faqCandidates = [];
+  for (const h of headings) {
+    if (h.level === 2 || h.level === 3) {
+      const pText = extractFirstParagraphAfter(rawHtml, h.endIndex);
+      if (pText && ORPHAN_START_RE.test(pText)) {
+        orphanEntityWarnings.push(`"${h.text.slice(0, 50)}" -> "${pText.slice(0, 60)}..."`);
+      }
+      if (QUESTION_HEADING_RE.test(h.text) && pText) {
+        const wc = countWords(pText);
+        if (wc >= 10) {
+          faqCandidates.push({
+            question: h.text,
+            answer: pText,
+            word_count: wc
+          });
+        }
+      }
+    }
+  }
+  const faqSchema = countJsonLdFaq(rawHtml);
+  const snippetFlags = detectSnippetBlocking(rawHtml);
+  const checks = [];
+  const issues = [];
+  const csrPassed = visibleChars >= 500;
+  checks.push({
+    id: "no_js_content",
+    label: "Contenido visible sin JavaScript (>= 500 chars)",
+    passed: csrPassed,
+    score: csrPassed ? 20 : visibleChars >= 250 ? 10 : 0,
+    max_score: 20,
+    detail: `${visibleChars} caracteres visibles sin ejecutar JS.`
+  });
+  if (!csrPassed) {
+    issues.push({
+      code: "AEO_CSR_THIN_HTML",
+      severity: visibleChars < 250 ? "critical" : "high",
+      message: `Solo se detectaron ${visibleChars} caracteres visibles sin JavaScript.`,
+      recommendation: "Sirve el contenido principal en HTML SSR/SSG (o a\xF1ade un bloque <noscript> sem\xE1ntico fiel para clientes sin JS)."
+    });
+  }
+  const answerFirstIdeal = firstParagraphWords >= 35 && firstParagraphWords <= 75;
+  const answerFirstPartial = firstParagraphWords >= 20 && firstParagraphWords <= 100;
+  checks.push({
+    id: "answer_first_intro",
+    label: "P\xE1rrafo de respuesta directa (answer-first 35\u201375 palabras)",
+    passed: answerFirstIdeal,
+    score: answerFirstIdeal ? 20 : answerFirstPartial ? 12 : 0,
+    max_score: 20,
+    detail: firstParagraphWords > 0 ? `Primer p\xE1rrafo: ${firstParagraphWords} palabras.` : "No se encontr\xF3 un p\xE1rrafo <p> tras el H1."
+  });
+  if (!answerFirstIdeal) {
+    issues.push({
+      code: "AEO_ANSWER_FIRST",
+      severity: firstParagraphWords === 0 ? "high" : "medium",
+      message: firstParagraphWords === 0 ? "Falta un p\xE1rrafo definicional tras el H1." : `El primer p\xE1rrafo tiene ${firstParagraphWords} palabras (\xF3ptimo AEO: 35\u201375).`,
+      recommendation: 'Abre con una definici\xF3n directa ("X es Y que hace Z") de 40\u201360 palabras en el primer 30 % del documento.'
+    });
+  }
+  const hierarchyPassed = h1Count === 1 && hierarchySkips.length === 0;
+  const hierarchyScore = (h1Count === 1 ? 8 : h1Count > 1 ? 4 : 0) + (hierarchySkips.length === 0 ? 7 : Math.max(0, 7 - hierarchySkips.length * 3));
+  checks.push({
+    id: "heading_hierarchy",
+    label: "Jerarqu\xEDa limpia H1 \u2192 H2 \u2192 H3",
+    passed: hierarchyPassed,
+    score: hierarchyScore,
+    max_score: 15,
+    detail: `H1=${h1Count}, H2=${h2Count}, H3=${h3Count}, saltos=${hierarchySkips.length}.`
+  });
+  if (h1Count === 0) {
+    issues.push({
+      code: "AEO_MISSING_H1",
+      severity: "high",
+      message: "El documento no contiene ning\xFAn encabezado <h1>.",
+      recommendation: "Incluye exactamente un <h1> descriptivo con la entidad o tema principal."
+    });
+  } else if (h1Count > 1) {
+    issues.push({
+      code: "AEO_MULTIPLE_H1",
+      severity: "medium",
+      message: `Se detectaron ${h1Count} encabezados <h1>.`,
+      recommendation: "Mant\xE9n un \xFAnico <h1> principal y usa <h2>/<h3> para secciones subordinadas."
+    });
+  }
+  if (hierarchySkips.length > 0) {
+    issues.push({
+      code: "AEO_HEADING_SKIP",
+      severity: "medium",
+      message: `Saltos de jerarqu\xEDa detectados: ${hierarchySkips.slice(0, 3).join("; ")}.`,
+      recommendation: "Evita saltar de H1 a H3 o de H2 a H4 para mejorar el chunking RAG y la extracci\xF3n AEO."
+    });
+  }
+  const tablePassed = tables3x3Count >= 1;
+  checks.push({
+    id: "atomic_tables",
+    label: "Tablas comparativas at\xF3micas (\u2265 3\xD73)",
+    passed: tablePassed,
+    score: tablePassed ? 10 : 0,
+    max_score: 10,
+    detail: `${tables3x3Count} tabla(s) de al menos 3 columnas y 3 filas detectada(s).`
+  });
+  if (!tablePassed) {
+    issues.push({
+      code: "AEO_NO_COMPARISON_TABLE",
+      severity: "info",
+      message: "No se detectaron tablas comparativas at\xF3micas (\u2265 3\xD73).",
+      recommendation: "A\xF1ade una tabla compacta con datos concretos (valores, specs, comparativas) para facilitar la extracci\xF3n por celdas."
+    });
+  }
+  const snippetPassed = !maxSnippetCheck || !snippetFlags.hasNosnippet && !snippetFlags.hasRestrictiveMaxSnippet;
+  checks.push({
+    id: "snippet_eligibility",
+    label: "Elegibilidad de snippet (sin nosnippet restrictivo)",
+    passed: snippetPassed,
+    score: snippetPassed ? 15 : 0,
+    max_score: 15,
+    detail: snippetPassed ? "No se detectaron directivas nosnippet ni max-snippet restrictivo." : `nosnippet=${snippetFlags.hasNosnippet}, max_snippet_restrictivo=${snippetFlags.hasRestrictiveMaxSnippet}.`
+  });
+  if (!snippetPassed) {
+    issues.push({
+      code: "AEO_SNIPPET_BLOCKED",
+      severity: "critical",
+      message: "El HTML contiene nosnippet, data-nosnippet o un max-snippet < 120.",
+      recommendation: "Usa max-snippet:-1 en meta robots y retira nosnippet de los bloques clave si quieres citaci\xF3n en AI Overviews y AEO."
+    });
+  }
+  const orphanPassed = orphanEntityWarnings.length === 0;
+  checks.push({
+    id: "no_orphan_entities",
+    label: "Bloques autocontenidos (sin entidades hu\xE9rfanas)",
+    passed: orphanPassed,
+    score: orphanPassed ? 10 : Math.max(0, 10 - orphanEntityWarnings.length * 4),
+    max_score: 10,
+    detail: orphanPassed ? "Ning\xFAn bloque H2/H3 arranca con pronombres ambiguos." : `${orphanEntityWarnings.length} posible(s) entidad(es) hu\xE9rfana(s).`
+  });
+  if (!orphanPassed) {
+    issues.push({
+      code: "AEO_ORPHAN_ENTITIES",
+      severity: "medium",
+      message: `Bloques que arrancan con referencia ambigua: ${orphanEntityWarnings.slice(0, 3).join("; ")}.`,
+      recommendation: "Nombra expl\xEDcitamente el producto, concepto o entidad al inicio de cada secci\xF3n bajo H2/H3."
+    });
+  }
+  const faqClean = !faqSchema.duplicate && (faqSchema.blocks === 0 || faqSchema.questions > 0);
+  const faqScore = faqSchema.duplicate ? 0 : faqSchema.blocks === 1 && faqSchema.questions > 0 ? 10 : 5;
+  checks.push({
+    id: "faq_schema_integrity",
+    label: "Integridad de FAQPage JSON-LD (\xFAnico bloque mainEntity)",
+    passed: faqSchema.blocks === 1 && faqSchema.questions > 0,
+    score: faqScore,
+    max_score: 10,
+    detail: faqSchema.blocks === 0 ? `Sin FAQPage JSON-LD (${faqCandidates.length} heading(s) en formato pregunta detectados).` : `${faqSchema.blocks} bloque(s) FAQPage, ${faqSchema.questions} pregunta(s).`
+  });
+  if (faqSchema.duplicate) {
+    issues.push({
+      code: "AEO_DUPLICATE_FAQ_SCHEMA",
+      severity: "high",
+      message: `Se encontraron ${faqSchema.blocks} bloques FAQPage duplicados.`,
+      recommendation: "Consolida todas las preguntas en un \xFAnico nodo FAQPage con un solo array mainEntity."
+    });
+  } else if (faqSchema.blocks === 0 && faqCandidates.length > 0) {
+    issues.push({
+      code: "AEO_FAQ_SCHEMA_OPPORTUNITY",
+      severity: "info",
+      message: `Hay ${faqCandidates.length} encabezado(s) en formato pregunta sin FAQPage JSON-LD.`,
+      recommendation: "Opcionalmente a\xF1ade un \xFAnico bloque FAQPage alineado textualmente con esos encabezados visibles (30\u201380 palabras)."
+    });
+  }
+  const totalScore = Math.max(
+    0,
+    Math.min(
+      100,
+      checks.reduce((acc, c) => acc + c.score, 0)
+    )
+  );
+  const result = {
+    score: totalScore,
+    grade: gradeFromScore(totalScore),
+    source,
+    visible_chars_no_js: visibleChars,
+    first_paragraph_words: firstParagraphWords,
+    headings: {
+      h1_count: h1Count,
+      h2_count: h2Count,
+      h3_count: h3Count,
+      hierarchy_skips: hierarchySkips
+    },
+    tables_3x3_count: tables3x3Count,
+    orphan_entity_warnings: orphanEntityWarnings,
+    faq_schema: {
+      blocks_found: faqSchema.blocks,
+      questions_count: faqSchema.questions,
+      duplicate_blocks: faqSchema.duplicate
+    },
+    checks,
+    issues
+  };
+  if (suggestFaq) {
+    const items = faqCandidates.length > 0 ? faqCandidates : [];
+    result.suggested_faq_schema = {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: items.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer
+        }
+      }))
+    };
+  }
+  return result;
+}
+
 // src/onboarding.ts
 function buildOnboardingPromptText(args) {
   const role = args.role ?? "developer";
@@ -24519,7 +25014,7 @@ Requisitos comunes en cualquier infraestructura:
 // src/index.ts
 var server = new McpServer({
   name: "ai-discovery-mcp",
-  version: "1.0.0"
+  version: "1.1.0"
 });
 function jsonResult(data) {
   return {
@@ -24571,7 +25066,7 @@ server.tool(
 );
 server.tool(
   "check_robots_matrix",
-  "Parser RFC 9309 100 % local (0 bytes out) que eval\xFAa un robots.txt bot a bot frente a la matriz oficial de 14 bots de IA (OpenAI, Anthropic, Google, Perplexity, Apple, Common Crawl, Amazon, Meta) y detecta se\xF1ales de Cloudflare Managed robots.txt / Bot Preference Sync.",
+  "Parser RFC 9309 100 % local que eval\xFAa un robots.txt bot a bot frente a la matriz oficial de 26 bots de IA (OpenAI, Anthropic, Google, Microsoft, Perplexity, Apple, Common Crawl, Amazon, Meta, ByteDance, Mistral y Cohere) y detecta se\xF1ales de Cloudflare Managed robots.txt / Bot Preference Sync.",
   {
     robots_txt: external_exports.string().describe("Contenido textual completo de robots.txt a evaluar"),
     target_path: external_exports.string().default("/").describe('Ruta HTTP a evaluar contra las reglas (por defecto "/")')
@@ -24587,7 +25082,7 @@ server.tool(
 );
 server.tool(
   "generate_discovery_pack",
-  "Generador 100 % local (0 bytes out) del Pack SEO + GEO completo: robots.txt (14 bots), sitemap.xml, llms.txt, llms-full.txt, .well-known/agent.json, snippet <head> (canonical, alternate, OpenGraph y JSON-LD @graph) y configuraci\xF3n lista para Vercel, Netlify, AWS CloudFront, GitHub Pages, Nginx, Caddy, WordPress y Shopify.",
+  "Generador 100 % local del Pack SEO + AEO + GEO completo: robots.txt (26 bots), sitemap.xml, llms.txt, llms-full.txt, .well-known/agent.json, snippet <head> (canonical, alternate, OpenGraph y JSON-LD @graph) y configuraci\xF3n lista para Vercel, Netlify, AWS CloudFront, GitHub Pages, Nginx, Caddy, WordPress y Shopify.",
   {
     site_name: external_exports.string().min(1).describe("Nombre del sitio o empresa"),
     domain: external_exports.string().min(1).describe('Dominio o URL can\xF3nica (ej. "https://acme.com")'),
@@ -24629,6 +25124,24 @@ server.tool(
   async (args) => {
     try {
       const result = generateDiscoveryPack(args);
+      return jsonResult(result);
+    } catch (err) {
+      return errorResult(err);
+    }
+  }
+);
+server.tool(
+  "audit_aeo_readiness",
+  "Auditor\xEDa AEO (Answer Engine Optimization) 100 % local sin llamadas externas: eval\xFAa respuesta directa answer-first (35\u201375 palabras), jerarqu\xEDa H1\u2192H2\u2192H3, contenido visible sin JavaScript, tablas comparativas at\xF3micas (>=3\xD73), elegibilidad max-snippet/nosnippet, entidades hu\xE9rfanas e integridad de FAQPage JSON-LD, con generador opcional de esqueleto FAQPage.",
+  {
+    html: external_exports.string().optional().describe("Contenido HTML crudo a evaluar (alternativa a file_path)"),
+    file_path: external_exports.string().optional().describe("Ruta a un archivo HTML local a evaluar"),
+    max_snippet_check: external_exports.boolean().default(true).describe("Comprobar directivas nosnippet, data-nosnippet y max-snippet restrictivo"),
+    suggest_faq_schema: external_exports.boolean().default(false).describe("Si es true, genera un esqueleto FAQPage JSON-LD a partir de encabezados H2/H3 en forma de pregunta")
+  },
+  async (args) => {
+    try {
+      const result = auditAeoReadiness(args);
       return jsonResult(result);
     } catch (err) {
       return errorResult(err);

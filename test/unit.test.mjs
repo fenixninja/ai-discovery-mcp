@@ -8,6 +8,7 @@ import { test, describe } from 'node:test';
 
 import {
   AI_BOTS_MATRIX,
+  auditAeoReadiness,
   auditLiveDomain,
   checkRobotsMatrix,
   generateDiscoveryPack,
@@ -199,8 +200,8 @@ describe('1. Zero-Network (0 bytes out) Proof', () => {
       const robotsResult = withNetworkDisabled(() =>
         checkRobotsMatrix({ robots_txt: pack.files['robots.txt'] })
       );
-      assert.equal(robotsResult.total_bots, 14);
-      assert.equal(robotsResult.allowed_count, 14);
+      assert.equal(robotsResult.total_bots, 26);
+      assert.equal(robotsResult.allowed_count, 26);
       assert.equal(robotsResult.privacy_guarantee, '100% local (0 bytes out)');
 
       const scanResult = withNetworkDisabled(() =>
@@ -580,8 +581,8 @@ describe('3. scanLocalRepo', () => {
 });
 
 describe('4. checkRobotsMatrix', () => {
-  test('evaluates all 14 bots across open_geo, dual_split, and defensive strategies', () => {
-    assert.equal(AI_BOTS_MATRIX.length, 14);
+  test('evaluates all 26 bots across open_geo, dual_split, and defensive strategies', () => {
+    assert.equal(AI_BOTS_MATRIX.length, 26);
 
     const openPack = generateDiscoveryPack({
       site_name: 'Open',
@@ -591,8 +592,8 @@ describe('4. checkRobotsMatrix', () => {
       strategy: 'open_geo',
     });
     const openRes = checkRobotsMatrix({ robots_txt: openPack.files['robots.txt'] });
-    assert.equal(openRes.total_bots, 14);
-    assert.equal(openRes.allowed_count, 14);
+    assert.equal(openRes.total_bots, 26);
+    assert.equal(openRes.allowed_count, 26);
     assert.equal(openRes.blocked_count, 0);
     assert.equal(openRes.strategy_detected, 'OPEN_GEO');
 
@@ -604,7 +605,7 @@ describe('4. checkRobotsMatrix', () => {
       strategy: 'dual_split',
     });
     const dualRes = checkRobotsMatrix({ robots_txt: dualPack.files['robots.txt'] });
-    assert.equal(dualRes.total_bots, 14);
+    assert.equal(dualRes.total_bots, 26);
     assert.equal(dualRes.strategy_detected, 'DUAL_STRATEGY');
     const byUa = new Map(dualRes.bots.map((b) => [b.user_agent, b.status]));
     assert.equal(byUa.get('GPTBot'), 'DISALLOW');
@@ -622,15 +623,15 @@ describe('4. checkRobotsMatrix', () => {
       strategy: 'defensive',
     });
     const defRes = checkRobotsMatrix({ robots_txt: defPack.files['robots.txt'] });
-    assert.equal(defRes.total_bots, 14);
+    assert.equal(defRes.total_bots, 26);
     assert.equal(defRes.allowed_count, 0);
-    assert.equal(defRes.blocked_count, 14);
+    assert.equal(defRes.blocked_count, 26);
     assert.equal(defRes.strategy_detected, 'DEFENSIVE_BLOCK');
   });
 
   test('handles UTF-8 BOM, CRLF, empty robots.txt, Content-Signal, and Cloudflare Bot Preference Sync', () => {
     const emptyRes = checkRobotsMatrix({ robots_txt: '   \r\n  ' });
-    assert.equal(emptyRes.allowed_count, 14);
+    assert.equal(emptyRes.allowed_count, 26);
     assert.equal(emptyRes.strategy_detected, 'OPEN_GEO');
 
     const cfRobots =
@@ -651,11 +652,11 @@ describe('4. checkRobotsMatrix', () => {
     assert.equal(cfRes.bots.find((b) => b.user_agent === 'OAI-SearchBot')?.status, 'ALLOW');
   });
 
-  test('/home/fenix/Documentos/fenix.ninja/robots.txt returns 14/14 ALLOW', () => {
+  test('/home/fenix/Documentos/fenix.ninja/robots.txt returns 26/26 ALLOW', () => {
     const robotsTxt = fs.readFileSync('/home/fenix/Documentos/fenix.ninja/robots.txt', 'utf-8');
     const res = checkRobotsMatrix({ robots_txt: robotsTxt });
-    assert.equal(res.total_bots, 14);
-    assert.equal(res.allowed_count, 14, `Blocked bots: ${JSON.stringify(res.summary)}`);
+    assert.equal(res.total_bots, 26);
+    assert.equal(res.allowed_count, 26, `Blocked bots: ${JSON.stringify(res.summary)}`);
     assert.equal(res.blocked_count, 0);
     assert.equal(res.strategy_detected, 'OPEN_GEO');
   });
@@ -698,7 +699,7 @@ describe('5. generateDiscoveryPack', () => {
     // 1. robots.txt
     assert.ok(pack.files['robots.txt'].includes('Sitemap: https://acme.example/sitemap.xml'));
     const rEval = checkRobotsMatrix({ robots_txt: pack.files['robots.txt'] });
-    assert.equal(rEval.allowed_count, 14);
+    assert.equal(rEval.allowed_count, 26);
 
     // 2. sitemap.xml with XML escaping
     const sitemap = pack.files['sitemap.xml'];
@@ -737,5 +738,57 @@ describe('5. generateDiscoveryPack', () => {
         assert.ok(f.filename.length > 0 && f.content.trim().length > 0);
       }
     }
+  });
+});
+
+describe('auditAeoReadiness (100% local)', () => {
+  test('scores healthy AEO HTML high and generates suggested FAQPage JSON-LD', () => {
+    const html = `<!doctype html><html lang="es"><head>
+      <meta name="robots" content="index, follow, max-snippet:-1">
+      <title>Guía AEO</title>
+    </head><body>
+      <h1>Guía práctica de Answer Engine Optimization</h1>
+      <p>Answer Engine Optimization es la disciplina técnica que estructura respuestas directas, tablas comparativas compactas y marcado semántico limpio para que motores de respuesta como Google AI Overviews, ChatGPT Search y Perplexity extraigan datos precisos sin ambigüedad y con alto nivel de confianza en cada cita.</p>
+      <h2>¿Qué es AEO y cómo funciona?</h2>
+      <p>AEO organiza el contenido en bloques autocontenidos con definiciones directas de cuarenta a sesenta palabras, jerarquía limpia de encabezados y datos verificables listos para extracción literal.</p>
+      <h2>Comparativa rápida de capas</h2>
+      <table>
+        <thead><tr><th>Capa</th><th>Unidad</th><th>KPI</th></tr></thead>
+        <tbody>
+          <tr><td>SEO</td><td>Página</td><td>Clics orgánicos</td></tr>
+          <tr><td>AEO</td><td>Respuesta</td><td>Snippets y AI Overviews</td></tr>
+          <tr><td>GEO</td><td>Pasaje</td><td>Share of Model</td></tr>
+        </tbody>
+      </table>
+    </body></html>`;
+    const res = withNetworkDisabled(() => auditAeoReadiness({ html, suggest_faq_schema: true }));
+    assert.ok(res.score >= 85, `Expected >=85, got ${res.score}`);
+    assert.equal(res.headings.h1_count, 1);
+    assert.equal(res.headings.hierarchy_skips.length, 0);
+    assert.equal(res.tables_3x3_count, 1);
+    assert.equal(res.orphan_entity_warnings.length, 0);
+    assert.ok(res.suggested_faq_schema);
+    assert.equal(res.suggested_faq_schema['@type'], 'FAQPage');
+    assert.equal(res.suggested_faq_schema.mainEntity.length, 1);
+  });
+
+  test('flags CSR empty HTML, nosnippet, heading skip, orphan entities and duplicate FAQPage', () => {
+    const html = `<!doctype html><html><head>
+      <meta name="robots" content="nosnippet">
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Q1"}]}</script>
+      <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Q2"}]}</script>
+    </head><body>
+      <h1>Solo título</h1>
+      <h3>Salto directo</h3>
+      <p>Este sistema no explica de qué habla.</p>
+    </body></html>`;
+    const res = withNetworkDisabled(() => auditAeoReadiness({ html }));
+    assert.ok(res.score < 50, `Expected <50, got ${res.score}`);
+    const codes = new Set(res.issues.map((i) => i.code));
+    assert.ok(codes.has('AEO_CSR_THIN_HTML'));
+    assert.ok(codes.has('AEO_SNIPPET_BLOCKED'));
+    assert.ok(codes.has('AEO_HEADING_SKIP'));
+    assert.ok(codes.has('AEO_ORPHAN_ENTITIES'));
+    assert.ok(codes.has('AEO_DUPLICATE_FAQ_SCHEMA'));
   });
 });

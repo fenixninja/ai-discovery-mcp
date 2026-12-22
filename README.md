@@ -1,6 +1,13 @@
-# ai-discovery-mcp — Servidor MCP de AI Discovery (SEO + GEO) (`fenix.ninja`)
+# ai-discovery-mcp — Servidor MCP de AI Discovery (SEO + AEO + GEO) (`fenix.ninja`)
 
-Servidor **Model Context Protocol (MCP)** determinista sobre `stdio` para auditar, diagnosticar y generar el **Pack SEO + GEO completo** (`robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `.well-known/agent.json`, `canonical`, `JSON-LD` y `og:image`), alineado con la guía oficial **[geo.fenix.ninja](https://geo.fenix.ninja/)**.
+Servidor **Model Context Protocol (MCP)** determinista sobre `stdio` para auditar, diagnosticar y generar el **Pack SEO + AEO + GEO completo** (`robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `.well-known/agent.json`, `canonical`, `JSON-LD`, `og:image` y preparación **AEO / Answer Engine Optimization**), alineado con la guía oficial **[geo.fenix.ninja](https://geo.fenix.ninja/)**.
+
+### 5 Tools deterministas
+- **`audit_live_domain`**: auditoría HTTP/HTTPS segura contra SSRF (dominio público objetivo).
+- **`scan_local_repo`**: escáner local de repositorios (9 stacks, detección `.well-known/` en GitHub Pages).
+- **`check_robots_matrix`**: parser RFC 9309 local frente a **26 bots oficiales 2026** (OpenAI, Anthropic, Google, Microsoft, Perplexity, Apple, Meta, Amazon, Common Crawl, ByteDance, Mistral y Cohere).
+- **`generate_discovery_pack`**: generador local de artefactos y configuraciones para 8 plataformas.
+- **`audit_aeo_readiness`**: auditoría local **AEO** (respuesta directa *answer-first*, jerarquía `H1→H2→H3`, texto sin JS, tablas `≥3×3`, `max-snippet`/`nosnippet`, entidades huérfanas, integridad `FAQPage` y generador opcional `suggest_faq_schema`).
 
 > Guía técnica interactiva: **https://geo.fenix.ninja/**
 
@@ -86,7 +93,7 @@ Instala y configura el servidor MCP "ai-discovery" usando el comando `npx -y git
 Cuando esté conectado, ejecuta el prompt `onboarding-ai-discovery` y hazme las preguntas guiadas paso a paso para:
 1) Definir mi política de rastreo (open_geo, dual_split o defensive).
 2) Auditar mi dominio y/o repositorio local.
-3) Generar mi Pack SEO + GEO (robots.txt, sitemap.xml, llms.txt, llms-full.txt, .well-known/agent.json y JSON-LD).
+3) Generar mi Pack SEO + AEO + GEO (robots.txt, sitemap.xml, llms.txt, llms-full.txt, .well-known/agent.json y JSON-LD).
 ```
 
 ### 2. Auditoría directa de tu dominio + repositorio (dev / consultor)

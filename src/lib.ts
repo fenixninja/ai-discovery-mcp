@@ -46,3 +46,13 @@ export {
   type PlatformConfigFile,
   type PlatformConfigEntry,
 } from './generator.js';
+
+export {
+  auditAeoReadiness,
+  type AuditAeoReadinessInput,
+  type AuditAeoReadinessResult,
+  type AeoCheckDetail,
+  type AeoIssue,
+  type AeoIssueSeverity,
+  type AeoFaqItem,
+} from './aeo.js';
