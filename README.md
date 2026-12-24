@@ -142,6 +142,7 @@ npm test
 
 ## Ecosistema `fenix.ninja`
 - Guía AI Discovery (SEO + AEO + GEO): https://geo.fenix.ninja/
+- Catálogo de servidores MCP locales (`0 bytes out`): https://fenix.ninja/mcp/ ([English](https://fenix.ninja/en/mcp/))
 - Hub Corporativo & `corporate-ai-mcp`: https://corporate.fenix.ninja/
 - Europa (EU AI Act) & `eu-ai-act-mcp`: https://europa.fenix.ninja/herramientas/mcp
 - Portfolio principal: https://fenix.ninja/
